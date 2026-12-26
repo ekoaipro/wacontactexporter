@@ -829,8 +829,7 @@
 
   function injectLauncher() {
     if (document.getElementById('wagx-launcher')) return;
-    const btn = h('button', { id: 'wagx-launcher', title: 'Ekspor WhatsApp contacts & group members to Excel', onclick: openModal },
-      h('span', { class: 'wagx-icon' }, '⬇'), ' WA Ekspor');
+    const btn = h('button', { id: 'wagx-launcher', title: 'Ekspor WhatsApp contacts & group members to Excel', onclick: openModal }, 'WA Ekspor');
     // Attach to <html> rather than <body> so WhatsApp re-rendering the body can't remove it
     document.documentElement.appendChild(btn);
   }
