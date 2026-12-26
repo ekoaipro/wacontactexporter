@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/social-preview.png" alt="WhatsApp Contacts & Groups Exporter: export group members, chats and contacts from WhatsApp Web to Excel or CSV" width="100%">
+<img src="docs/social-preview.png" alt="WA Contact & Group Exporter: export group members, chats and contacts from WhatsApp Web to Excel or CSV" width="100%">
 
-# WhatsApp Contacts & Groups Exporter
+# WA Contact & Group Exporter
 
 **Export your WhatsApp contacts, the people you chat with, and the members of your groups to Excel with one click, straight from WhatsApp Web in Chrome.**
 
@@ -25,7 +25,7 @@ Phone number · Country · Public name · Saved name · Group / Source · Contac
 | **Group members** | Every participant of the groups you pick |
 | **Chats & contacts** | Everyone you have an individual chat with (archived chats included), and optionally every saved contact who uses WhatsApp |
 
-- **One-click export**: a green **WA Export** button appears inside WhatsApp Web.
+- **One-click export**: a green **WA Exporter** button appears inside WhatsApp Web.
 - **Pick any groups**: search, select all or clear, and see member counts.
 - **Excel (.xlsx) or CSV**: Arabic and emoji names stay intact.
 - **Group layouts**: one combined sheet, or one sheet per group.
@@ -67,14 +67,14 @@ The extension isn't on the Chrome Web Store, so you install it in *Developer mod
 
 ### Option A: download a release (easiest)
 
-1. Go to the [**Releases**](https://github.com/CyberAlp0/WhatsApp-Group-Contacts-Exporter/releases) page and download `wa-group-exporter-x.y.z.zip`.
+1. Go to the [**Releases**](https://github.com/ekoaipro/wacontactexporter/releases) page and download `wa-contact-group-exporter-x.y.z.zip`.
 2. **Unzip** it into a folder you'll keep. Don't delete that folder later, or Chrome will remove the extension.
 3. Continue with **Load into Chrome** below.
 
 ### Option B: clone the repository
 
 ```bash
-git clone https://github.com/CyberAlp0/WhatsApp-Group-Contacts-Exporter.git
+git clone https://github.com/ekoaipro/wacontactexporter.git
 ```
 
 Or click **Code → Download ZIP** on GitHub and unzip it.
@@ -95,7 +95,7 @@ It also works in **Microsoft Edge** (`edge://extensions`), **Brave** (`brave://e
 
 1. Open **[web.whatsapp.com](https://web.whatsapp.com)** and log in by scanning the QR code with your phone.
 2. Wait until your chat list has fully loaded.
-3. Click the green **⬇ WA Export** button in the bottom-right corner, or click the extension icon and then **Open export window**.
+3. Click the green **⬇ WA Exporter** button in the bottom-right corner, or click the extension icon and then **Open export window**.
 
 **To export group members** (the *Group members* tab):
 
@@ -118,9 +118,9 @@ It also works in **Microsoft Edge** (`edge://extensions`), **Brave** (`brave://e
 
 ## ❓ FAQ & troubleshooting
 
-**The "WA Export" button doesn't appear.**
+**The "WA Exporter" button doesn't appear.**
 Click the extension icon in the Chrome toolbar and choose **Open export window**. This loads the exporter into the WhatsApp tab on demand and opens the export window directly.
-If that doesn't work either, reload WhatsApp Web (`Ctrl+R`). Then check at `chrome://extensions` that the extension is enabled and shows no errors. If it still doesn't appear, open DevTools (`F12`) → **Console** and look for `[WA Group Exporter] loaded`.
+If that doesn't work either, reload WhatsApp Web (`Ctrl+R`). Then check at `chrome://extensions` that the extension is enabled and shows no errors. If it still doesn't appear, open DevTools (`F12`) → **Console** and look for `[WA Contact & Group Exporter] loaded`.
 
 **Some rows say `Hidden (privacy)`.**
 WhatsApp now hides some members' phone numbers in certain groups (large groups, communities, or when a member uses the "hide phone number" privacy setting). The tool fills in the number whenever WhatsApp Web knows it, for example when the person is in your contacts or has messaged you. Otherwise only the name is exported. This is a WhatsApp privacy feature and cannot be bypassed.
@@ -135,7 +135,7 @@ Open that group once in WhatsApp Web so it syncs, then export again.
 Use the **.xlsx** format, or in Excel go to *Data → From Text/CSV* and choose **UTF-8**.
 
 **It stopped working after a WhatsApp update.**
-WhatsApp Web changes its internals from time to time. Open DevTools → Console, run `WAGX.diagnose()`, and [open an issue](https://github.com/CyberAlp0/WhatsApp-Group-Contacts-Exporter/issues) with the output.
+WhatsApp Web changes its internals from time to time. Open DevTools → Console, run `WAGX.diagnose()`, and [open an issue](https://github.com/ekoaipro/wacontactexporter/issues) with the output.
 
 ---
 
@@ -148,7 +148,7 @@ src/xlsx-writer.js     Tiny dependency-free XLSX (Office Open XML) + ZIP writer
 src/countries.js       Calling-code → country lookup (longest-prefix match)
 src/styles.css         UI styles (light & dark theme aware)
 popup/                 Toolbar popup with usage instructions
-scripts/package.sh     Builds dist/wa-group-exporter-<version>.zip
+scripts/package.sh     Builds dist/wa-contact-group-exporter-<version>.zip
 .github/workflows/     Attaches the zip to a GitHub Release on every v* tag
 ```
 
