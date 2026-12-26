@@ -827,19 +827,6 @@
     search.focus();
   }
 
-  function injectLauncher() {
-    if (document.getElementById('wagx-launcher')) return;
-    const btn = h('button', { id: 'wagx-launcher', title: 'Ekspor WhatsApp contacts & group members to Excel', onclick: openModal }, 'WA Ekspor');
-    // Attach to <html> rather than <body> so WhatsApp re-rendering the body can't remove it
-    document.documentElement.appendChild(btn);
-  }
-
-  // Wait for body, then add the launcher button
-  const boot = () => { if (document.documentElement) injectLauncher(); else setTimeout(boot, 500); };
-  boot();
-  // WhatsApp re-renders a lot; make sure the button survives
-  setInterval(injectLauncher, 3000);
-
   // Expose a small API for power users / debugging in DevTools
   window.WAGX = {
     open: openModal,
@@ -861,5 +848,5 @@
       return info;
     },
   };
-  log('loaded — click "WA Ekspor" (bottom-right) or run WAGX.open()');
+  log('loaded — open the exporter from the extension popup or run WAGX.open()');
 })();

@@ -1,23 +1,4 @@
 /* WhatsApp Group Contacts Exporter — UI styles (all classes prefixed with wagx-) */
-#wagx-launcher {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 99998;
-  display: flex;
-  align-items: center;
-  padding: 10px 16px;
-  border: none;
-  border-radius: 24px;
-  background: #16a34a;
-  color: #fff;
-  font: 600 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
-  cursor: pointer;
-  transition: transform .15s, background .15s;
-}
-#wagx-launcher:hover { background: #15803d; transform: translateY(-1px); }
-
 .wagx-overlay {
   --wagx-bg: #ffffff;
   --wagx-fg: #111b21;
@@ -119,7 +100,6 @@ body.dark .wagx-overlay, html.dark .wagx-overlay {
 
 @media (max-width: 480px) {
   .wagx-options { grid-template-columns: 1fr; }
-  #wagx-launcher { right: 12px; bottom: 12px; }
 }
 .wagx-diag {
   width: 100%;

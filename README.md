@@ -25,7 +25,7 @@ Phone number · Country · Public name · Saved name · Group / Source · Contac
 | **Group members** | Every participant of the groups you pick |
 | **Chats & contacts** | Everyone you have an individual chat with (archived chats included), and optionally every saved contact who uses WhatsApp |
 
-- **One-click export**: a green **WA Exporter** button appears inside WhatsApp Web.
+- **Quick export**: open the export window from the Chrome extension icon.
 - **Pick any groups**: search, select all or clear, and see member counts.
 - **Excel (.xlsx) or CSV**: Arabic and emoji names stay intact.
 - **Group layouts**: one combined sheet, or one sheet per group.
@@ -95,7 +95,7 @@ It also works in **Microsoft Edge** (`edge://extensions`), **Brave** (`brave://e
 
 1. Open **[web.whatsapp.com](https://web.whatsapp.com)** and log in by scanning the QR code with your phone.
 2. Wait until your chat list has fully loaded.
-3. Click the green **⬇ WA Exporter** button in the bottom-right corner, or click the extension icon and then **Open export window**.
+3. Click the extension icon and then **Buka Jendela Ekspor** (Open export window).
 
 **To export group members** (the *Group members* tab):
 
@@ -118,8 +118,8 @@ It also works in **Microsoft Edge** (`edge://extensions`), **Brave** (`brave://e
 
 ## ❓ FAQ & troubleshooting
 
-**The "WA Exporter" button doesn't appear.**
-Click the extension icon in the Chrome toolbar and choose **Open export window**. This loads the exporter into the WhatsApp tab on demand and opens the export window directly.
+**How do I open the exporter?**
+Click the extension icon in the Chrome toolbar and choose **Buka Jendela Ekspor** (Open export window). This loads the exporter into the WhatsApp tab on demand and opens the export window directly.
 If that doesn't work either, reload WhatsApp Web (`Ctrl+R`). Then check at `chrome://extensions` that the extension is enabled and shows no errors. If it still doesn't appear, open DevTools (`F12`) → **Console** and look for `[WA Contact & Group Exporter] loaded`.
 
 **Some rows say `Hidden (privacy)`.**
