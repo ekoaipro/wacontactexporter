@@ -10,14 +10,14 @@
   padding: 10px 16px;
   border: none;
   border-radius: 24px;
-  background: #00a884;
+  background: #16a34a;
   color: #fff;
   font: 600 14px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
   box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
   cursor: pointer;
   transition: transform .15s, background .15s;
 }
-#wagx-launcher:hover { background: #008f72; transform: translateY(-1px); }
+#wagx-launcher:hover { background: #15803d; transform: translateY(-1px); }
 #wagx-launcher .wagx-icon { font-size: 15px; }
 
 .wagx-overlay {
@@ -27,7 +27,7 @@
   --wagx-line: #e9edef;
   --wagx-hover: #f5f6f6;
   --wagx-input: #f0f2f5;
-  --wagx-accent: #00a884;
+  --wagx-accent: #16a34a;
   position: fixed;
   inset: 0;
   z-index: 99999;
@@ -117,7 +117,7 @@ body.dark .wagx-overlay, html.dark .wagx-overlay {
 }
 .wagx-btn:disabled { opacity: .5; cursor: not-allowed; }
 .wagx-primary { background: var(--wagx-accent); border-color: var(--wagx-accent); color: #fff; }
-.wagx-primary:not(:disabled):hover { background: #008f72; }
+.wagx-primary:not(:disabled):hover { background: #15803d; }
 
 @media (max-width: 480px) {
   .wagx-options { grid-template-columns: 1fr; }
