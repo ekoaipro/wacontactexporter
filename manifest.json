@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "WA Contact & Group Exporter",
   "short_name": "WA Contact",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Ekspor kontak WhatsApp, chat pribadi, dan anggota grup ke Excel atau CSV. Lokal di browser.",
   "author": "EkoAIPro",
   "homepage_url": "https://github.com/ekoaipro/wacontactexporter",
