@@ -406,9 +406,23 @@
     } catch (_) { return false; }
   }
 
+  // WhatsApp Web has changed how it exposes address-book status across builds.
+  // Accept the known boolean flags and callable model methods, without treating
+  // every Contact model as a saved phone-book entry.
+  function contactFlag(ct, key) {
+    try {
+      const value = ct && ct[key];
+      return typeof value === 'function' ? value.call(ct) === true : value === true || value === 1;
+    } catch (_) {
+      return false;
+    }
+  }
+
   function isSavedPerson(ct) {
     try {
-      return !!ct && ct.isMyContact && !ct.isGroup && PERSON_SERVERS.has(widServer(ct.id));
+      if (!ct || ct.isGroup || !PERSON_SERVERS.has(widServer(ct.id))) return false;
+      return ['isMyContact', 'isAddressBookContact', 'isSaved', 'isInAddressBook']
+        .some((key) => contactFlag(ct, key));
     } catch (_) { return false; }
   }
 
