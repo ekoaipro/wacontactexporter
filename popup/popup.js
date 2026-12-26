@@ -39,7 +39,7 @@ async function refreshStatus() {
   try {
     const tab = await findWaTab();
     if (!tab) {
-      setStatus('WhatsApp Web is not open. Click "Open / reload WhatsApp Web".');
+      setStatus('WhatsApp Web belum terbuka. Klik "Buka / Muat Ulang WhatsApp Web".');
       exportBtn.disabled = true;
       return;
     }
@@ -51,11 +51,11 @@ async function refreshStatus() {
         waReady: typeof window.require === 'function',
       }),
     });
-    if (result && result.loaded) setStatus('Exporter is active on WhatsApp Web ✔', 'ok');
-    else setStatus('WhatsApp Web is open. Click "Open export window" to start.');
+    if (result && result.loaded) setStatus('Exporter aktif di WhatsApp Web ✔', 'ok');
+    else setStatus('WhatsApp Web terbuka. Klik "Buka Jendela Ekspor" untuk memulai.');
     exportBtn.disabled = false;
   } catch (e) {
-    setStatus('Cannot access the WhatsApp tab: ' + (e.message || e), 'err');
+    setStatus('Tidak dapat mengakses tab WhatsApp: ' + (e.message || e), 'err');
   }
 }
 
@@ -63,7 +63,7 @@ exportBtn.addEventListener('click', async () => {
   exportBtn.disabled = true;
   try {
     const tab = await findWaTab();
-    if (!tab) { setStatus('Open WhatsApp Web first.', 'err'); return; }
+    if (!tab) { setStatus('Buka WhatsApp Web terlebih dahulu.', 'err'); return; }
     await ensureInjected(tab);
     await chrome.tabs.update(tab.id, { active: true });
     await chrome.windows.update(tab.windowId, { focused: true });
@@ -74,7 +74,7 @@ exportBtn.addEventListener('click', async () => {
     });
     window.close();
   } catch (e) {
-    setStatus('Error: ' + (e.message || e), 'err');
+    setStatus('Kesalahan: ' + (e.message || e), 'err');
     exportBtn.disabled = false;
   }
 });
@@ -91,7 +91,7 @@ reloadBtn.addEventListener('click', async () => {
     }
     window.close();
   } catch (e) {
-    setStatus('Error: ' + (e.message || e), 'err');
+    setStatus('Kesalahan: ' + (e.message || e), 'err');
   }
 });
 
