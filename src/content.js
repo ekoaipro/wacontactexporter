@@ -1,5 +1,5 @@
 /*
- * WhatsApp Group Contacts Exporter — main content script.
+ * WA Contact & Group Eksporer — main content script.
  * Runs in the page's MAIN world on https://web.whatsapp.com so it can read
  * WhatsApp Web's own in-memory data (chats, group metadata, contacts).
  *
@@ -11,7 +11,7 @@
   if (window.__WAGX_LOADED__) return;
   window.__WAGX_LOADED__ = true;
 
-  const TAG = '[WA Group Exporter]';
+  const TAG = '[WA Contact & Group Eksporer]';
   const log = (...a) => console.log(TAG, ...a);
   const warn = (...a) => console.warn(TAG, ...a);
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -167,7 +167,7 @@
     const names = (() => { try { return allModuleNames(); } catch (_) { return []; } })();
     const interesting = names.filter((n) => /^WAWeb.*(Collection|Contact|GroupMetadata|Chat)$/i.test(n)).slice(0, 60);
     const lines = [
-      'WA Group Exporter diagnostics',
+      'WA Contact & Group Eksporer - Diagnostik',
       'URL: ' + location.href,
       'UA: ' + navigator.userAgent,
       'WA version: ' + ((window.Debug && window.Debug.VERSION) || 'unknown'),
@@ -559,7 +559,7 @@
       count = entries.length;
       sheets = [{ name: 'Contacts', rows: [HEADERS, ...entries.map((e) => e.row)], widths: WIDTHS }];
     }
-    const summary = [['Group Name', 'Members Exported'], ...perGroup.map((g) => [g.name, g.entries.length])];
+    const summary = [['Group Name', 'Members Ekspored'], ...perGroup.map((g) => [g.name, g.entries.length])];
     sheets.push({ name: 'Summary', rows: summary, widths: [40, 18] });
 
     return { blob: WAGX_XLSX.build(sheets), filename: `WhatsApp_Group_Contacts_${stamp}.xlsx`, count };
@@ -598,7 +598,7 @@
     overlay.appendChild(panel);
     (document.body || document.documentElement).appendChild(overlay);
 
-    panel.appendChild(h('div', { class: 'wagx-loading' }, 'Loading your WhatsApp data…'));
+    panel.appendChild(h('div', { class: 'wagx-loading' }, 'Memuat data WhatsApp…'));
     const S = await waitForStore(20000);
     panel.textContent = '';
 
@@ -610,18 +610,18 @@
       const copyBtn = h('button', {
         class: 'wagx-btn wagx-primary',
         onclick: async () => {
-          try { await navigator.clipboard.writeText(diag); copyBtn.textContent = 'Copied ✔'; }
-          catch (_) { box.select(); document.execCommand('copy'); copyBtn.textContent = 'Copied ✔'; }
+          try { await navigator.clipboard.writeText(diag); copyBtn.textContent = 'Tersalin ✔'; }
+          catch (_) { box.select(); document.execCommand('copy'); copyBtn.textContent = 'Tersalin ✔'; }
         },
-      }, 'Copy diagnostics');
+      }, 'Salin diagnostik');
       panel.append(
-        h('h2', null, 'Could not read WhatsApp data'),
-        h('p', null, 'Make sure WhatsApp Web is fully loaded (your chat list is visible), then try again. ' +
-          'If it keeps failing, WhatsApp changed its internals — copy the diagnostics below and send them to the developer.'),
+        h('h2', null, 'Tidak dapat membaca data WhatsApp'),
+        h('p', null, 'Pastikan WhatsApp Web sudah selesai dimuat dan daftar chat terlihat, lalu coba lagi. ' +
+          'Jika masih gagal, salin diagnostik di bawah dan kirimkan kepada pengembang.'),
         box,
         h('div', { class: 'wagx-actions' },
-          h('button', { class: 'wagx-btn', onclick: closeModal }, 'Close'),
-          h('button', { class: 'wagx-btn', onclick: () => { closeModal(); openModal(); } }, 'Retry'),
+          h('button', { class: 'wagx-btn', onclick: closeModal }, 'Tutup'),
+          h('button', { class: 'wagx-btn', onclick: () => { closeModal(); openModal(); } }, 'Coba Lagi'),
           copyBtn)
       );
       return;
@@ -639,9 +639,9 @@
     }, label);
     panel.append(
       h('div', { class: 'wagx-header' },
-        h('h2', null, 'WhatsApp Exporter'),
-        h('button', { class: 'wagx-x', title: 'Close', onclick: () => { if (!busy) closeModal(); } }, '×')),
-      h('div', { class: 'wagx-tabs' }, tab('groups', 'Group members'), tab('contacts', 'Chats & contacts'))
+        h('h2', null, 'WA Contact & Group Eksporer'),
+        h('button', { class: 'wagx-x', title: 'Tutup', onclick: () => { if (!busy) closeModal(); } }, '×')),
+      h('div', { class: 'wagx-tabs' }, tab('groups', 'Anggota Grup'), tab('contacts', 'Chat & Kontak'))
     );
     if (mode === 'contacts') {
       renderContacts(S, panel);
@@ -680,26 +680,26 @@
             chats: chatsCb.checked, saved: savedCb.checked, excludeMe: excludeMeCb.checked,
           }, (i, total, what) => {
             progressBar.style.width = `${total ? Math.round((i / total) * 100) : 100}%`;
-            status.textContent = what ? `Reading ${what}… ${i}/${total}` : 'Building file…';
+            status.textContent = what ? `Reading ${what}… ${i}/${total}` : 'Membuat file…';
           });
           const out = buildContactsOutput(result, formatSel.value);
           download(out.blob, out.filename);
           const hidden = result.entries.filter((e) => !e.digits).length;
-          status.textContent = `Done — exported ${out.count} people to ${out.filename}.` +
+          status.textContent = `Selesai — berhasil mengekspor ${out.count} kontak ke ${out.filename}.` +
             (hidden ? ` ${hidden} have hidden numbers.` : '');
         } catch (e) {
           warn(e);
-          status.textContent = 'Export failed: ' + (e && e.message ? e.message : e);
+          status.textContent = 'Ekspor failed: ' + (e && e.message ? e.message : e);
         } finally {
           busy = false; closeBtn.disabled = false; update();
         }
       },
-    }, 'Export');
-    const closeBtn = h('button', { class: 'wagx-btn', onclick: () => { if (!busy) closeModal(); } }, 'Close');
+    }, 'Ekspor');
+    const closeBtn = h('button', { class: 'wagx-btn', onclick: () => { if (!busy) closeModal(); } }, 'Tutup');
 
     function update() {
       const n = (chatsCb.checked ? nChats : 0) + (savedCb.checked ? nSaved : 0);
-      countLabel.textContent = n ? `up to ${n.toLocaleString()} people` : 'Choose at least one source';
+      countLabel.textContent = n ? `hingga ${n.toLocaleString()} people` : 'Pilih minimal satu sumber';
       exportBtn.disabled = busy || n === 0;
     }
 
@@ -710,13 +710,13 @@
       h('span', { class: 'wagx-source-count' }, count.toLocaleString()));
 
     panel.append(
-      h('p', null, 'Export everyone you have a one-to-one chat with, and optionally every saved contact that uses WhatsApp.'),
+      h('p', null, 'Ekspor everyone you have a one-to-one chat with, and optionally every saved contact that uses WhatsApp.'),
       h('div', { class: 'wagx-sources' },
-        source(chatsCb, 'People I have chatted with', 'Every individual chat in WhatsApp Web, including archived chats', nChats),
-        source(savedCb, 'All saved contacts on WhatsApp', 'Your phone book contacts who use WhatsApp, even with no chat', nSaved)),
+        source(chatsCb, 'Kontak yang Pernah Saya Chat', 'Semua chat pribadi di WhatsApp Web, termasuk chat arsip', nChats),
+        source(savedCb, 'Semua Kontak Tersimpan di WhatsApp', 'Kontak buku telepon yang menggunakan WhatsApp, meskipun belum pernah chat', nSaved)),
       h('div', { class: 'wagx-options' },
         h('label', null, 'Format ', formatSel),
-        h('label', { class: 'wagx-check' }, excludeMeCb, ' Exclude my own number')),
+        h('label', { class: 'wagx-check' }, excludeMeCb, ' Kecualikan nomor saya sendiri')),
       h('p', { class: 'wagx-hint' }, 'Note: only chats synced to WhatsApp Web are included. Very old chats you deleted from your phone won\'t appear.'),
       progress,
       status,
@@ -736,7 +736,7 @@
     };
 
     const search = h('input', {
-      class: 'wagx-search', type: 'search', placeholder: 'Search groups…',
+      class: 'wagx-search', type: 'search', placeholder: 'Cari grup…',
       oninput: () => {
         const q = search.value.trim().toLowerCase();
         groups.forEach((g) => { g.row.style.display = !q || g.title.toLowerCase().includes(q) ? '' : 'none'; });
@@ -756,7 +756,7 @@
       g.row = h('label', { class: 'wagx-item' }, cb, h('span', { class: 'wagx-title', dir: 'auto' }, g.title), h('span', { class: 'wagx-meta' }, n));
       list.appendChild(g.row);
     });
-    if (!groups.length) list.appendChild(h('div', { class: 'wagx-empty' }, 'No groups found in this account.'));
+    if (!groups.length) list.appendChild(h('div', { class: 'wagx-empty' }, 'Tidak ada grup pada akun ini.'));
 
     const setVisible = (val) => {
       groups.forEach((g) => { if (g.row.style.display !== 'none') { g.selected = val; g.cb.checked = val; } });
@@ -764,8 +764,8 @@
     };
 
     const layoutSel = h('select', { class: 'wagx-select' },
-      h('option', { value: 'single' }, 'One sheet — all groups together'),
-      h('option', { value: 'per-group' }, 'One sheet per group'));
+      h('option', { value: 'single' }, 'Satu sheet — semua grup'),
+      h('option', { value: 'per-group' }, 'Satu sheet per grup'));
     const formatSel = h('select', { class: 'wagx-select' },
       h('option', { value: 'xlsx' }, 'Excel (.xlsx)'),
       h('option', { value: 'csv' }, 'CSV (.csv)'));
@@ -786,7 +786,7 @@
         try {
           const perGroup = await extractGroups(S, chosen, { excludeMe: excludeMeCb.checked }, (i, total, name) => {
             progressBar.style.width = `${Math.round((i / total) * 100)}%`;
-            status.textContent = name ? `Reading ${i + 1}/${total}: ${name}` : 'Building file…';
+            status.textContent = name ? `Reading ${i + 1}/${total}: ${name}` : 'Membuat file…';
           });
           const out = buildOutput(perGroup, {
             layout: layoutSel.value, format: formatSel.value, dedupe: dedupeCb.checked,
@@ -794,31 +794,31 @@
           download(out.blob, out.filename);
           const failed = perGroup.filter((g) => !g.ok).map((g) => g.name);
           const hidden = perGroup.flatMap((g) => g.entries).filter((e) => !e.digits).length;
-          status.textContent = `Done — exported ${out.count} rows from ${perGroup.length} group(s) to ${out.filename}.` +
+          status.textContent = `Selesai — berhasil mengekspor ${out.count} baris dari ${perGroup.length} grup ke ${out.filename}.` +
             (hidden ? ` ${hidden} member(s) have hidden numbers.` : '') +
             (failed.length ? ` Could not load: ${failed.join(', ')}.` : '');
           log('export finished', out.filename, out.count);
         } catch (e) {
           warn(e);
-          status.textContent = 'Export failed: ' + (e && e.message ? e.message : e);
+          status.textContent = 'Ekspor failed: ' + (e && e.message ? e.message : e);
         } finally {
           busy = false; closeBtn.disabled = false; updateCount();
         }
       },
-    }, 'Export');
-    const closeBtn = h('button', { class: 'wagx-btn', onclick: () => { if (!busy) closeModal(); } }, 'Close');
+    }, 'Ekspor');
+    const closeBtn = h('button', { class: 'wagx-btn', onclick: () => { if (!busy) closeModal(); } }, 'Tutup');
 
     panel.append(
       h('div', { class: 'wagx-toolbar' },
         search,
-        h('button', { class: 'wagx-link', onclick: () => setVisible(true) }, 'Select all'),
-        h('button', { class: 'wagx-link', onclick: () => setVisible(false) }, 'Clear')),
+        h('button', { class: 'wagx-link', onclick: () => setVisible(true) }, 'Pilih Semua'),
+        h('button', { class: 'wagx-link', onclick: () => setVisible(false) }, 'Bersihkan')),
       list,
       h('div', { class: 'wagx-options' },
         h('label', null, 'Layout ', layoutSel),
         h('label', null, 'Format ', formatSel),
-        h('label', { class: 'wagx-check' }, dedupeCb, ' Remove duplicate numbers (merge group names)'),
-        h('label', { class: 'wagx-check' }, excludeMeCb, ' Exclude my own number')),
+        h('label', { class: 'wagx-check' }, dedupeCb, ' Hapus nomor duplikat (gabungkan nama grup)'),
+        h('label', { class: 'wagx-check' }, excludeMeCb, ' Kecualikan nomor saya sendiri')),
       progress,
       status,
       h('div', { class: 'wagx-actions' }, countLabel, closeBtn, exportBtn)
@@ -829,8 +829,8 @@
 
   function injectLauncher() {
     if (document.getElementById('wagx-launcher')) return;
-    const btn = h('button', { id: 'wagx-launcher', title: 'Export WhatsApp contacts & group members to Excel', onclick: openModal },
-      h('span', { class: 'wagx-icon' }, '⬇'), ' WA Export');
+    const btn = h('button', { id: 'wagx-launcher', title: 'Ekspor WhatsApp contacts & group members to Excel', onclick: openModal },
+      h('span', { class: 'wagx-icon' }, '⬇'), ' WA Ekspor');
     // Attach to <html> rather than <body> so WhatsApp re-rendering the body can't remove it
     document.documentElement.appendChild(btn);
   }
@@ -862,5 +862,5 @@
       return info;
     },
   };
-  log('loaded — click "WA Export" (bottom-right) or run WAGX.open()');
+  log('loaded — click "WA Ekspor" (bottom-right) or run WAGX.open()');
 })();
